@@ -1155,6 +1155,25 @@ h1 {
   line-height: 1;
 }
 
+.dedication-line {
+  margin: 8px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(173, 49, 89, 0.18);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 251, 0.96), rgba(246, 217, 159, 0.22)),
+    rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 26px rgba(173, 49, 89, 0.1);
+  color: var(--rose);
+  padding: 8px 13px;
+  font-size: clamp(0.82rem, 1.8vw, 0.98rem);
+  font-weight: 950;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
 .brand-mail {
   display: inline-flex;
   align-items: center;

@@ -1369,6 +1369,7 @@ export default function Home() {
           <div className="eagle-brand-copy">
             <p className="footer-kicker">Designed by Eagle Soft</p>
             <h2>Eagle Soft</h2>
+            <p className="dedication-line">A gift to my beloved and talented sister Zahra</p>
             <a className="brand-mail" href="mailto:shahbaz.ahmad444@gmail.com">
               <Mail size={16} />
               Email: shahbaz.ahmad444@gmail.com
