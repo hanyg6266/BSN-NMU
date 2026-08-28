@@ -6,13 +6,16 @@ import {
   ChevronDown,
   GraduationCap,
   ListChecks,
+  Mail,
   Minus,
   Plus,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
   Target,
   Trash2,
 } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
 type Status = "active" | "withdrawn" | "noncredit" | "incomplete";
@@ -515,44 +518,48 @@ export default function Home() {
   const [showScale, setShowScale] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("bsn-gpa-studio");
-    if (!saved) return;
-    try {
-      const parsed = JSON.parse(saved) as {
-        mode?: AppMode;
-        semesterIndex?: number;
-        subjects?: Subject[];
-        subjectCount?: number;
-        first50SubjectId?: string;
-        first50Components?: First50Component[];
-        previousCredits?: number;
-        previousCgpa?: number;
-        targetCgpa?: number;
-        targetSemesterGpa?: number;
-        priorSemesters?: PriorSemester[];
-      };
-      if (parsed.mode === "preset" || parsed.mode === "custom" || parsed.mode === "first50") {
-        setMode(parsed.mode);
+    const frame = window.requestAnimationFrame(() => {
+      const saved = window.localStorage.getItem("bsn-gpa-studio");
+      if (!saved) return;
+      try {
+        const parsed = JSON.parse(saved) as {
+          mode?: AppMode;
+          semesterIndex?: number;
+          subjects?: Subject[];
+          subjectCount?: number;
+          first50SubjectId?: string;
+          first50Components?: First50Component[];
+          previousCredits?: number;
+          previousCgpa?: number;
+          targetCgpa?: number;
+          targetSemesterGpa?: number;
+          priorSemesters?: PriorSemester[];
+        };
+        if (parsed.mode === "preset" || parsed.mode === "custom" || parsed.mode === "first50") {
+          setMode(parsed.mode);
+        }
+        if (typeof parsed.semesterIndex === "number") setSemesterIndex(parsed.semesterIndex);
+        if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
+          setSubjects(parsed.subjects.map(normalizeSubject));
+        }
+        if (typeof parsed.subjectCount === "number") setSubjectCount(parsed.subjectCount);
+        if (typeof parsed.first50SubjectId === "string") setFirst50SubjectId(parsed.first50SubjectId);
+        if (Array.isArray(parsed.first50Components)) {
+          setFirst50Components(normalizeFirst50Components(parsed.first50Components));
+        }
+        if (typeof parsed.previousCredits === "number") setPreviousCredits(parsed.previousCredits);
+        if (typeof parsed.previousCgpa === "number") setPreviousCgpa(parsed.previousCgpa);
+        if (typeof parsed.targetCgpa === "number") setTargetCgpa(parsed.targetCgpa);
+        if (typeof parsed.targetSemesterGpa === "number") setTargetSemesterGpa(parsed.targetSemesterGpa);
+        if (Array.isArray(parsed.priorSemesters) && parsed.priorSemesters.length > 0) {
+          setPriorSemesters(parsed.priorSemesters);
+        }
+      } catch {
+        window.localStorage.removeItem("bsn-gpa-studio");
       }
-      if (typeof parsed.semesterIndex === "number") setSemesterIndex(parsed.semesterIndex);
-      if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
-        setSubjects(parsed.subjects.map(normalizeSubject));
-      }
-      if (typeof parsed.subjectCount === "number") setSubjectCount(parsed.subjectCount);
-      if (typeof parsed.first50SubjectId === "string") setFirst50SubjectId(parsed.first50SubjectId);
-      if (Array.isArray(parsed.first50Components)) {
-        setFirst50Components(normalizeFirst50Components(parsed.first50Components));
-      }
-      if (typeof parsed.previousCredits === "number") setPreviousCredits(parsed.previousCredits);
-      if (typeof parsed.previousCgpa === "number") setPreviousCgpa(parsed.previousCgpa);
-      if (typeof parsed.targetCgpa === "number") setTargetCgpa(parsed.targetCgpa);
-      if (typeof parsed.targetSemesterGpa === "number") setTargetSemesterGpa(parsed.targetSemesterGpa);
-      if (Array.isArray(parsed.priorSemesters) && parsed.priorSemesters.length > 0) {
-        setPriorSemesters(parsed.priorSemesters);
-      }
-    } catch {
-      window.localStorage.removeItem("bsn-gpa-studio");
-    }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
@@ -626,16 +633,6 @@ export default function Home() {
       ? "Smart subject plan is ready"
       : `Balanced final needed: ${formatMarks(finalPlan.balancedFinal, "/50")} in each active subject`
     : "Target is not reachable with 50/50 finals";
-
-  useEffect(() => {
-    if (!first50Subjects.length) {
-      if (first50SubjectId) setFirst50SubjectId("");
-      return;
-    }
-    if (!first50Subjects.some((subject) => subject.id === first50SubjectId)) {
-      setFirst50SubjectId(first50Subjects[0].id);
-    }
-  }, [first50SubjectId, first50Subjects]);
 
   const detailedPriorCredits = priorSemesters.reduce((sum, item) => sum + item.credits, 0);
   const detailedPriorPoints = priorSemesters.reduce((sum, item) => sum + item.credits * item.gpa, 0);
@@ -773,12 +770,13 @@ export default function Home() {
             <div className="logo-orbit">
               <span className="orbit-ring orbit-ring-one" />
               <span className="orbit-ring orbit-ring-two" />
-              <img
+              <Image
                 className="static-logo"
-                src={`${assetBasePath}/nmu-logo-impression-faithful.png`}
+                src={`${assetBasePath}/nmu-logo-impression-clean.png`}
                 alt="Nishtar Medical University logo"
-                width={1216}
-                height={1216}
+                width={1207}
+                height={1303}
+                priority
               />
             </div>
           </div>
@@ -1355,6 +1353,33 @@ export default function Home() {
           </div>
         </aside>
       </section>
+
+      <footer className="studio-footer" aria-label="Eagle Soft branding">
+        <div className="eagle-brand-card">
+          <div className="eagle-brand-logo" aria-hidden="true">
+            <span className="eagle-ring eagle-ring-one" />
+            <span className="eagle-ring eagle-ring-two" />
+            <Image
+              src={`${assetBasePath}/eagle-soft-logo.png`}
+              alt=""
+              width={760}
+              height={760}
+            />
+          </div>
+          <div className="eagle-brand-copy">
+            <p className="footer-kicker">Designed by Eagle Soft</p>
+            <h2>Eagle Soft</h2>
+            <a className="brand-mail" href="mailto:shahbaz.ahmad444@gmail.com">
+              <Mail size={16} />
+              Email: shahbaz.ahmad444@gmail.com
+            </a>
+          </div>
+          <div className="brand-assurance">
+            <ShieldCheck size={16} />
+            <span>Academic planning only. No student data leaves this browser.</span>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

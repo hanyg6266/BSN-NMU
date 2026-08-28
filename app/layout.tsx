@@ -7,11 +7,18 @@ const siteUrl = rawSiteUrl.endsWith("/") ? rawSiteUrl : `${rawSiteUrl}/`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "NMU BS Nursing GPA Studio",
+  applicationName: "NMU BS Nursing GPA Studio",
+  title: "NMU BS Nursing GPA Studio by Eagle Soft",
   description:
-    "A mobile friendly GPA, CGPA, and final exam marks planner for BS Nursing students using NMU semester credits and grading values.",
+    "A mobile friendly GPA, CGPA, first 50 aggregate, and final exam marks planner for BS Nursing students, designed by Eagle Soft.",
+  creator: "Eagle Soft",
+  publisher: "Eagle Soft",
+  icons: {
+    icon: [{ url: "favicon.png", type: "image/png" }],
+    apple: [{ url: "apple-touch-icon.png", type: "image/png" }],
+  },
   openGraph: {
-    title: "NMU BS Nursing GPA Studio",
+    title: "NMU BS Nursing GPA Studio by Eagle Soft",
     description:
       "Estimate GPA, CGPA, first 50 aggregate, and required final exam marks for BS Nursing.",
     type: "website",
@@ -26,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NMU BS Nursing GPA Studio",
+    title: "NMU BS Nursing GPA Studio by Eagle Soft",
     description:
       "Estimate GPA, CGPA, first 50 aggregate, and required final exam marks for BS Nursing.",
     images: ["og.png"],
